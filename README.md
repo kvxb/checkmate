@@ -1,0 +1,2 @@
+# checkmate
+auto code formatter
