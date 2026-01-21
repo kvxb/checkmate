@@ -1,0 +1,21 @@
+[package]
+name = "checkmate"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# 1. Argument Parsing (The standard library for CLI args is painful, use this)
+clap = { version = "4.4", features = ["derive"] }
+
+# 2. Error Handling (Rust errors are verbose, this makes them manageable)
+anyhow = "1.0"
+
+# 3. Tree Sitter (The core)
+tree-sitter = "0.20"
+
+# 4. Language Grammars (We need to verify if we need to build these or use pre-built)
+# For now, let's try the pure rust binding if available, or the standard wrapper
+tree-sitter-java = "0.20"
+
+# 5. XML Parsing (To read the Checkstyle output)
+roxmltree = "0.18"
