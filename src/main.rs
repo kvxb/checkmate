@@ -10,6 +10,8 @@ use cli::Args;
 use std::io::{self, Write};
 use std::path::PathBuf;
 
+use std::collections::HashMap;
+
 fn main() {
     let args = Args::parse();
 
@@ -36,10 +38,72 @@ fn main() {
         }
     };
 
-    let report_xml = checker::generate_checkstyle_file(&path, &rules);
+    let full_xml_string = checker::generate_checkstyle_file(&path, &rules);
 
-    println!("\n--- Raw XML Preview ---");
-    println!("{:.500}...", report_xml);
+    // println!("\n--- Raw XML Preview ---");
+    // println!("{:.500}...", report_xml);
+
+    let report: parser::CheckstyleReport =
+        parser::parse_xml(&full_xml_string).expect("Failed to parse Checkstyle XML");
+
+    let mut error_map: HashMap<String, Vec<parser::ErrorEntry>> = HashMap::new();
+
+    for file in report.files {
+        let simple_name = extract_filename(&file.name);
+        error_map.insert(simple_name, file.errors);
+    }
+
+    for java_file in crawler::find_java_files(&path) {
+        // 1. Extract the filename from the PathBuf
+        //    .file_name() gives us the filename (e.g. "Database.java")
+        //    .to_str() converts it to readable text
+        //    .unwrap() gets the text out of the "Option" box
+        //    .to_string() makes it an owned String to match our HashMap
+        let file_name = java_file
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap()
+            .to_string();
+
+        // 2. Use the new 'file_name' variable here
+        if let Some(errors) = error_map.get(&file_name) {
+            if errors.is_empty() {
+                continue;
+            }
+            println!("Fixing {} with {} errors", file_name, errors.len());
+
+            let source_code = match std::fs::read_to_string(&java_file) {
+                Ok(t) => t,
+                Err(e) => {
+                    eprintln!("Could not read file {:?}: {}", java_file, e);
+                    continue;
+                }
+            };
+
+            let tree = match parser::parse_java_source(&source_code) {
+                Ok(t) => t,
+                Err(e) => {
+                    eprintln!("Failed to parse {}: {}", file_name, e);
+                    continue;
+                }
+            };
+
+            let root_node = tree.root_node();
+
+            println!("Tree structure preview: {:.200}...", root_node.to_sexp());
+        }
+    }
+
+    println!("Done!");
+}
+
+fn extract_filename(full_path: &str) -> String {
+    use std::path::Path;
+    let path = Path::new(full_path);
+    path.file_name()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .to_string()
 }
 
 fn get_user_input() -> PathBuf {
