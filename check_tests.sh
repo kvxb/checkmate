@@ -13,34 +13,34 @@ CHECKSTYLE_JAR="tools/checkstyle.jar"
 
 # 1. Clean up old test folder if it exists
 echo "Cleaning up..."
-rm -rf temp_test_folder
+rm -rf ./tests/*
 
 # 2. Clone the homework folder
 echo "Copying files to test folder..."
-cp -r "$ORIGINAL_DIR" temp_test_folder
+cp -r "$ORIGINAL_DIR" ./tests/temp_test_folder
 
 # Run Checkstyle BEFORE
-java -jar "$CHECKSTYLE_JAR" -c "$CONFIG_XML" -f xml temp_test_folder/src/main > before_errors.xml
-grep -q '</checkstyle>' before_errors.xml || {
+java -jar "$CHECKSTYLE_JAR" -c "$CONFIG_XML" -f xml ./tests/temp_test_folder/src/main > ./tests/before_errors.xml
+grep -q '</checkstyle>' ./tests/before_errors.xml || {
     echo "Checkstyle XML incomplete (before fixer)"
     exit 1
 }
-BEFORE=$(grep -c '<error' before_errors.xml)
+BEFORE=$(grep -c '<error' ./tests/before_errors.xml)
 echo "   Errors found: $BEFORE"
 
 # 4. Run your Rust Fixer
 # IMPORTANT: We pass 'temp_test_folder' as an argument so main.rs finds it
 echo "Running Rust Fixer..."
-cargo run -- temp_test_folder
+cargo run -- ./tests/temp_test_folder
 
 
 # Run Checkstyle AFTER
-java -jar "$CHECKSTYLE_JAR" -c "$CONFIG_XML" -f xml temp_test_folder/src/main > after_errors.xml
-grep -q '</checkstyle>' after_errors.xml || {
+java -jar "$CHECKSTYLE_JAR" -c "$CONFIG_XML" -f xml ./tests/temp_test_folder/src/main > ./tests/after_errors.xml
+grep -q '</checkstyle>' ./tests/after_errors.xml || {
     echo "Checkstyle XML incomplete (after fixer)"
     exit 1
 }
-AFTER=$(grep -c '<error' after_errors.xml)
+AFTER=$(grep -c '<error' ./tests/after_errors.xml)
 echo "   Errors found: $AFTER"
 
 # 6. Result

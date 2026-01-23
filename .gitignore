@@ -1,6 +1,7 @@
 # 1. The compiled binary and build artifacts
 # This is the most important one. The 'target' folder gets huge.
 target/
+tests/
 
 # 2. IDE specific files (if you use VSCode or IntelliJ)
 .vscode/
