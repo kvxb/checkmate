@@ -15,7 +15,7 @@ pub struct FileReport {
     pub errors: Vec<ErrorEntry>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Clone)]
 pub struct ErrorEntry {
     #[serde(rename = "line", default)]
     pub line: u32,

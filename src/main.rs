@@ -88,9 +88,17 @@ fn main() {
                 }
             };
 
-            let root_node = tree.root_node();
+            println!("Applying fixes");
 
-            println!("Tree structure preview: {:.200}...", root_node.to_sexp());
+            let fixed_code = rules::apply_fixes(source_code, &tree, errors);
+
+            match std::fs::write(&java_file, fixed_code) {
+                Ok(_) => println!("saved changes to {}", file_name),
+                Err(e) => eprintln!("failed to write to {:?}: {}", java_file, e),
+            }
+
+            // let root_node = tree.root_node();
+            // println!("Tree structure preview: {:.200}...", root_node.to_sexp());
         }
     }
 

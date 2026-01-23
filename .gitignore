@@ -1,46 +1,16 @@
-# Prerequisites
-*.d
+# 1. The compiled binary and build artifacts
+# This is the most important one. The 'target' folder gets huge.
+target/
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+# 2. IDE specific files (if you use VSCode or IntelliJ)
+.vscode/
+.idea/
 
-# Precompiled Headers
-*.gch
-*.pch
+# 3. System files
+.DS_Store  # If you are on a Mac
+Thumbs.db  # If you are on Windows
 
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# debug information files
-*.dwo
-
-
-# Added by cargo
-
-/target
+# 4. Backup files created by some editors
+*~
+*.swp
+*.swo
