@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # --- CONFIGURATION ---
-ORIGINAL_DIR="/home/tudor/Code/checkmate/examples/JAVA_2_2025/"
+ORIGINAL_DIR="/home/tudor/Code/checkmate/examples/JAVA_2_2025"
 
 # 2. The XML configuration file
 CONFIG_XML="/home/tudor/Code/checkmate/examples/JAVA_2_2025/src/test/resources/checkstyle/checkstyle.xml"
@@ -20,7 +20,7 @@ echo "Copying files to test folder..."
 cp -r "$ORIGINAL_DIR" temp_test_folder
 
 # Run Checkstyle BEFORE
-java -jar "$CHECKSTYLE_JAR" -c "$CONFIG_XML" -f xml temp_test_folder > before_errors.xml
+java -jar "$CHECKSTYLE_JAR" -c "$CONFIG_XML" -f xml temp_test_folder/src/main > before_errors.xml
 grep -q '</checkstyle>' before_errors.xml || {
     echo "Checkstyle XML incomplete (before fixer)"
     exit 1
@@ -35,7 +35,7 @@ cargo run -- temp_test_folder
 
 
 # Run Checkstyle AFTER
-java -jar "$CHECKSTYLE_JAR" -c "$CONFIG_XML" -f xml temp_test_folder > after_errors.xml
+java -jar "$CHECKSTYLE_JAR" -c "$CONFIG_XML" -f xml temp_test_folder/src/main > after_errors.xml
 grep -q '</checkstyle>' after_errors.xml || {
     echo "Checkstyle XML incomplete (after fixer)"
     exit 1

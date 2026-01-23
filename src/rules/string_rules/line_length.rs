@@ -36,11 +36,21 @@ pub fn fix_line_length(code: String, _tree: &Tree, error: &ErrorEntry) -> String
 
         format!("{}//{}\n{}//{}", indent, part1, indent, part2.trim_start())
     } else {
-        let part1 = &bad_line[..=split_pos];
-        let part2 = &bad_line[split_pos + 1..];
+        // Determine the character at the split position
+        let split_char = bad_line[split_pos..].chars().next().unwrap();
+
+        // If it's a comma, we leave it on the top line.
+        // If it's an operator (+, -, ., etc), we push it to the next line.
+        let (part1, part2) = if split_char == ',' {
+            (&bad_line[..=split_pos], &bad_line[split_pos + 1..])
+        } else {
+            (&bad_line[..split_pos], &bad_line[split_pos..])
+        };
 
         let indent = get_leading_whitespace(bad_line);
-        format!("{}\n{}{}", part1, indent, part2)
+        // We trim_end() part1 to ensure we don't leave trailing whitespace
+        // before the newline, which is another common checkstyle error.
+        format!("{}\n{}{}", part1.trim_end(), indent, part2.trim_start())
     };
 
     lines[line_index] = new_line;
