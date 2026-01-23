@@ -1,4 +1,5 @@
 #!/bin/bash
+sudo chmod -R a+w ./tests/
 
 # --- CONFIGURATION ---
 ORIGINAL_DIR="/home/tudor/Code/checkmate/examples/JAVA_2_2025"
@@ -18,6 +19,7 @@ rm -rf ./tests/*
 # 2. Clone the homework folder
 echo "Copying files to test folder..."
 cp -r "$ORIGINAL_DIR" ./tests/temp_test_folder
+sudo chmod -R a+w ./tests/temp_test_folder/
 
 # Run Checkstyle BEFORE
 java -jar "$CHECKSTYLE_JAR" -c "$CONFIG_XML" -f xml ./tests/temp_test_folder/src/main > ./tests/before_errors.xml

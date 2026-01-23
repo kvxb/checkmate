@@ -1,7 +1,7 @@
 use crate::parser::ErrorEntry;
 use tree_sitter::Tree;
 
-pub fn fix_line_length(code: String, _tree: &Tree, error: &ErrorEntry) -> String {
+pub fn fix_line_length(code: String, _: &Tree, error: &ErrorEntry) -> String {
     let mut lines: Vec<String> = code.lines().map(|s| s.to_string()).collect();
     let line_index = (error.line - 1) as usize;
 

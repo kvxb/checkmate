@@ -23,3 +23,5 @@ roxmltree = "0.18"
 serde = { version = "1.0", features = ["derive"] }
 # serde-quick-xml = "0.1" # Or similar wrapper for ease of use
 serde-xml-rs = "0.6"
+
+regex = "1"
