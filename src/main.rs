@@ -70,7 +70,7 @@ fn main() {
             if errors.is_empty() {
                 continue;
             }
-            println!("Fixing {} with {} errors", file_name, errors.len());
+            // println!("Fixing {} with {} errors", file_name, errors.len());
 
             let source_code = match std::fs::read_to_string(&java_file) {
                 Ok(t) => t,
@@ -88,12 +88,12 @@ fn main() {
                 }
             };
 
-            println!("Applying fixes");
+            // println!("Applying fixes");
 
             let fixed_code = rules::apply_fixes(source_code, &tree, errors);
 
             match std::fs::write(&java_file, fixed_code) {
-                Ok(_) => println!("saved changes to {}", file_name),
+                Ok(_) => print!(""),
                 Err(e) => eprintln!("failed to write to {:?}: {}", java_file, e),
             }
 
