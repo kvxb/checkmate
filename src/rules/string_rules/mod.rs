@@ -1,2 +1,2 @@
 pub mod line_length;
-pub mod whitespace_check;
+pub mod whitespace_after;

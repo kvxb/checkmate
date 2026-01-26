@@ -5,7 +5,8 @@ use crate::parser::ErrorEntry;
 use tree_sitter::Tree;
 
 use crate::rules::string_rules::line_length::fix_line_length;
-use crate::rules::string_rules::whitespace_check::fix_whitespace_after_check;
+use crate::rules::string_rules::whitespace_after::fix_whitespace_after_check;
+use crate::rules::tree_rules::whitespace_around::fix_whitespace_around_check;
 
 pub fn apply_fixes(source_code: String, tree: &Tree, errors: &[ErrorEntry]) -> String {
     let mut fixed_code = source_code;
