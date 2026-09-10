@@ -1,17 +1,21 @@
-# 1. The compiled binary and build artifacts
-# This is the most important one. The 'target' folder gets huge.
-target/
-tests/
+# Build output
+build/
+bin/
+out/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
 
-# 2. IDE specific files (if you use VSCode or IntelliJ)
+# IDE / Editor configuration
 .vscode/
 .idea/
+*.user
+*.suo
+.vs/
 
-# 3. System files
-.DS_Store  # If you are on a Mac
-Thumbs.db  # If you are on Windows
-
-# 4. Backup files created by some editors
-*~
-*.swp
-*.swo
+# Operating system files
+.DS_Store
+Thumbs.db
